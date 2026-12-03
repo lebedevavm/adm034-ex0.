@@ -161,8 +161,8 @@ jobs:
     steps:
       - name: Print start message
         run: echo "Starting assembly of the vehicles"
-
- deploy_car:
+        
+  deploy_car:
     needs: test_car
     runs-on: ubuntu-latest
     steps:
@@ -191,7 +191,7 @@ jobs:
           echo "Deploying motorbike to production"
           cat build/motorbike.txt
 
-deploy_truck:
+  deploy_truck:
     needs: test_truck
     runs-on: ubuntu-latest
     steps:
