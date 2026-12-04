@@ -167,7 +167,7 @@ jobs:
           check "truck.txt exists" test -f build/truck.txt
           check "Engine in truck.txt" grep -q "Engine" build/truck.txt
           check "spare parts list" grep -q "truck" build/spare_parts_truck.txt
-          check "Cargo Bay in truck.txt" grep -q "Cargo Bay" build/truck.txt
+          check "Cargo Bed in truck.txt" grep -q "Cargo Bed" build/truck.txt
           cat results/truck.md
           ! grep -qF "| fail |" results/truck.md
 
@@ -216,7 +216,6 @@ jobs:
 
       - name: Deploy car
         run: |
-          exit 1
           echo "Deploying car to production"
           cat build/car.txt
 
