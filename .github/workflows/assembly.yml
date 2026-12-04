@@ -208,12 +208,6 @@ jobs:
           test ! -f build/invoice_motorbike.txt
           test ! -f build/invoice_truck.txt
           echo "All vehicles present, no invoices leaked!"
-
-  start:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Print start message
-        run: echo "Starting assembly of the vehicles"
         
   deploy_car:
     needs: test_car
