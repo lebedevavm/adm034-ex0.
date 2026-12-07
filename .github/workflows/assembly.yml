@@ -3,22 +3,7 @@ name: Vehicle Assembly
 on:
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/**'
-      - 'vehicles/**'
   workflow_dispatch:
-    inputs:
-      environment:
-        description: 'Target environment'
-        type: choice
-        options:
-          - staging
-          - production
-        default: staging
-      vehicle:
-        description: 'Vehicle to highlight in the report'
-        type: string
-        default: 'all'
 
 concurrency:
   group: ${{ github.ref }}
@@ -35,17 +20,6 @@ jobs:
 
       - name: Print start message
         run: echo "Starting assembly of the vehicles"
-
-      - name: Print manual run info
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          VEHICLE: ${{ inputs.vehicle }}
-          ENVIRONMENT: ${{ inputs.environment }}
-        run: |
-          echo "Manual run: deploying $VEHICLE to $ENVIRONMENT"
-
-      - name: Dump github context
-        run: echo '${{ toJSON(github) }}'
 
   build_car:
     needs: start
