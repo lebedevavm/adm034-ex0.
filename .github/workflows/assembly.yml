@@ -293,7 +293,3 @@ jobs:
       vehicle_name: truck
     secrets:
       DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
-
-      - name: Deployment complete
-        if: always()
-        run: echo "Deployment attempt complete for truck"
