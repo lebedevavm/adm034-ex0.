@@ -275,7 +275,7 @@ jobs:
       vehicle_name: car
     secrets:
       DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
-  
+
   deploy_motorbike:
     needs: test_motorbike
     if: github.ref_name == 'main'
@@ -293,6 +293,7 @@ jobs:
       vehicle_name: truck
     secrets:
       DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+
       - name: Deployment complete
         if: always()
         run: echo "Deployment attempt complete for truck"
