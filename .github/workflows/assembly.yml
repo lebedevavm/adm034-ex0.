@@ -24,12 +24,6 @@ jobs:
       - name: Print start message
         run: echo "Starting assembly of the vehicles"
 
-      - name: Dump github context
-        env:
-          GITHUB_CONTEXT: ${{ toJSON(github) }}
-        run: echo "$GITHUB_CONTEXT"
-
-
       - name: Write version to summary
         run: |
           echo "App Version: ${{ vars.APP_VERSION }}" >> $GITHUB_STEP_SUMMARY
@@ -37,6 +31,11 @@ jobs:
       - name: Print assembly plant
         run: |
           echo "Assembling at: $ASSEMBLY_PLANT"
+
+      - name: Dump github context
+        env:
+          GITHUB_CONTEXT: ${{ toJSON(github) }}
+        run: echo "$GITHUB_CONTEXT"
 
   build_car:
     needs: start
@@ -46,11 +45,18 @@ jobs:
       ASSEMBLY_PLANT: "Factory B"
     outputs:
       car_tag: ${{ steps.tag_step.outputs.car_tag }}
-
     steps:
       - name: Print assembly plant
         run: |
           echo "Assembling at: $ASSEMBLY_PLANT"
+
+      - name: Generate build tag
+        id: tag_step
+        run: echo "car_tag=car-build-${{ github.run_number }}" >> $GITHUB_OUTPUT
+
+      - name: Print build tag
+        run: |
+          echo "Car build tag: ${{ steps.tag_step.outputs.car_tag }}"
 
       - name: Assemble car
         run: |
@@ -67,14 +73,6 @@ jobs:
       - name: Create invoice
         run: echo "Invoice for car" > build/invoice_car.txt
 
-      - name: Generate build tag
-        id: tag_step
-        run: echo "car_tag=car-build-${{ github.run_number }}" >> $GITHUB_OUTPUT
-
-      - name: Print build tag
-        run: |
-          echo "Car build tag: ${{ steps.tag_step.outputs.car_tag }}"
-
       - name: Upload car artifact
         uses: actions/upload-artifact@v6
         with:
@@ -83,13 +81,6 @@ jobs:
             build/car.txt
             build/spare_parts_car.txt
           retention-days: 1
-
-      - name: Set a shell variable
-        run: export FOO=hello
-
-      - name: Echo it
-        run: echo "FOO is [$FOO]"
-
 
   build_motorbike:
     needs: start
@@ -177,7 +168,6 @@ jobs:
         run: |
           echo "Testing build: ${{ needs.build_car.outputs.car_tag }}"
 
-
   test_motorbike:
     needs: build_motorbike
     runs-on: ubuntu-latest
@@ -253,7 +243,6 @@ jobs:
           echo "| Car | car.txt | ✅ Present | ${{ needs.build_car.outputs.car_tag }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Motorbike | motorbike.txt | ✅ Present | - |" >> $GITHUB_STEP_SUMMARY
           echo "| Truck | truck.txt | ✅ Present | - |" >> $GITHUB_STEP_SUMMARY
-
 
       - name: Print run metadata
         run: |
