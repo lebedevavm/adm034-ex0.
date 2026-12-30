@@ -12,7 +12,6 @@ on:
         type: string
         required: false
         default: none
-
     secrets:
       DEPLOY_TOKEN:
         required: true
@@ -114,7 +113,6 @@ jobs:
           echo "::error title=Deployment unhealthy::$VEHICLE failed all 3 health checks"
           exit 1
 
-
       - name: Upload failure artifact
         if: failure()
         uses: actions/upload-artifact@v6
@@ -154,4 +152,3 @@ jobs:
             '{state: "failure", log_url: $log, description: "Rollout failed"}' \
             | gh api "repos/$REPO/deployments/$DEPLOYMENT_ID/statuses" \
                 --method POST --input - --jq '.state'
-
