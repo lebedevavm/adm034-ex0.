@@ -16,7 +16,6 @@ on:
           - truck
         default: none
 
-
 permissions:
   contents: read
   deployments: write
