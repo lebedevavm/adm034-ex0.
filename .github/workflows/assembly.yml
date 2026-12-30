@@ -353,6 +353,9 @@ jobs:
     uses: ./.github/workflows/deploy-vehicle.yml
     with:
       vehicle_name: truck
+      fail_vehicle: ${{ inputs.fail_vehicle }}
+    secrets:
+      DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
 
   deployment_report:
     needs: [deploy_car, deploy_motorbike, deploy_truck]
@@ -391,7 +394,3 @@ jobs:
           if [ "$CAR" = "failure" ] || [ "$MOTORBIKE" = "failure" ] || [ "$TRUCK" = "failure" ]; then
             echo "::error title=Partial rollout::At least one vehicle failed to deploy while others succeeded"
           fi
-
-      fail_vehicle: ${{ inputs.fail_vehicle }}
-    secrets:
-      DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
